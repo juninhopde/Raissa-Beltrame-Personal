@@ -437,6 +437,82 @@ footer{background:var(--preto);border-top:var(--borda);padding:34px 0;font-size:
   #poeira,#facho{display:none}
 }
 @media print{#carga,.flutua,#trilho,#facho,header{display:none}body{background:#fff;color:#000}}
+
+/* ---------- acabamento premium: movimento com propósito ---------- */
+.titulo::after{
+  content:"";display:block;width:clamp(42px,6vw,76px);height:2px;margin-top:20px;
+  background:var(--metal);transform:scaleX(.55);transform-origin:left;
+  transition:transform .8s cubic-bezier(.16,1,.3,1),width .8s cubic-bezier(.16,1,.3,1);
+}
+.rev.on .titulo::after,.titulo.rev.on::after{transform:scaleX(1);width:clamp(58px,8vw,104px)}
+.hero-foto img{
+  transform:translate3d(var(--photo-x,0),var(--photo-y,0),0);
+  animation:fotoFlutua 8s ease-in-out infinite;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .5s ease;
+}
+.hero-foto::after{
+  content:"";position:absolute;z-index:2;inset:9% 2% 3% 10%;border:1px solid rgba(231,196,99,.2);
+  pointer-events:none;transform:translate3d(12px,12px,0);transition:transform .7s cubic-bezier(.16,1,.3,1),border-color .5s;
+}
+.hero-foto:hover::after{transform:translate3d(5px,5px,0);border-color:rgba(231,196,99,.5)}
+@keyframes fotoFlutua{0%,100%{filter:drop-shadow(-28px 26px 46px rgba(0,0,0,.85))}50%{filter:drop-shadow(-22px 34px 52px rgba(231,196,99,.12))}}
+.foco,.plano{transition:transform .55s cubic-bezier(.16,1,.3,1),border-color .4s ease,background .4s ease,box-shadow .5s ease}
+.foco{border:1px solid transparent}
+.foco:hover{transform:translateY(-5px);border-color:rgba(231,196,99,.28);box-shadow:0 22px 50px -38px rgba(231,196,99,.3)}
+.plano:not(.destaque):hover{transform:translateY(-7px);border-color:rgba(231,196,99,.34);box-shadow:0 24px 55px -42px rgba(231,196,99,.3)}
+.plano.destaque{isolation:isolate;overflow:hidden}
+.plano.destaque::before{
+  content:"";position:absolute;z-index:-1;inset:-1px;pointer-events:none;opacity:.7;
+  background:radial-gradient(420px circle at var(--card-x,50%) var(--card-y,0%),rgba(231,196,99,.14),transparent 62%);
+  transition:opacity .4s ease;
+}
+.etapa{transition:border-color .55s ease,transform .55s cubic-bezier(.16,1,.3,1)}
+.etapa.viva{transform:translateY(-3px)}
+.btn{will-change:transform}
+.btn:focus-visible{box-shadow:0 0 0 4px rgba(231,196,99,.18)}
+@media (hover:hover) and (pointer:fine){
+  .hero-foto:hover img{filter:drop-shadow(-24px 30px 54px rgba(231,196,99,.18))}
+  .foco:hover .ic{transform:translateY(-3px) scale(1.06);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+}
+@media (max-width:760px){
+  .hero-foto img{animation-duration:10s}
+  .hero-foto::after{inset:8% 0 3% 8%;transform:translate3d(8px,8px,0)}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-foto img{animation:none;transform:none}
+  .hero-foto::after{transform:none}
+  .foco:hover,.plano:hover,.etapa.viva{transform:none}
+}
+
+
+/* ---------- cinema fitness: vídeo stock + tratamento cinematográfico ---------- */
+.filme{padding:clamp(58px,8vw,100px) 0;background:#050404;overflow:hidden}
+.filme-cabecalho{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.filme-cabecalho .titulo{max-width:680px}
+.filme-cabecalho .texto{max-width:330px;margin:0 0 4px}
+.filme-frame{position:relative;isolation:isolate;min-height:clamp(260px,48vw,590px);overflow:hidden;background:#171311;border:1px solid rgba(231,196,99,.22);box-shadow:0 35px 90px -48px #000}
+.filme-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 44%;filter:brightness(.58) saturate(.78) contrast(1.08);transform:scale(1.035);transition:transform 1.4s cubic-bezier(.16,1,.3,1),filter 1s ease}
+.filme-frame:hover video{transform:scale(1.085);filter:brightness(.7) saturate(.92) contrast(1.08)}
+.filme-frame::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.24) 58%,rgba(0,0,0,.08)),linear-gradient(0deg,rgba(0,0,0,.62),transparent 52%),radial-gradient(70% 90% at 100% 0%,rgba(231,196,99,.18),transparent 70%)}
+.filme-frame::after{content:"";position:absolute;inset:14px;z-index:2;border:1px solid rgba(231,196,99,.24);pointer-events:none}
+.filme-copy{position:absolute;z-index:3;left:clamp(22px,5vw,64px);bottom:clamp(28px,6vw,70px);max-width:540px}
+.filme-kicker{display:inline-flex;align-items:center;gap:10px;color:var(--ouro-claro);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.filme-kicker::before{content:"";width:26px;height:1px;background:var(--ouro)}
+.filme-copy h3{font-size:clamp(2.5rem,7vw,5.8rem);line-height:.88;margin:15px 0 18px;max-width:520px}
+.filme-copy p{color:rgba(243,239,231,.78);max-width:42ch;margin:0}
+.filme-selo{position:absolute;z-index:3;right:clamp(28px,5vw,64px);top:clamp(28px,5vw,58px);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.78);writing-mode:vertical-rl}
+@media(max-width:760px){
+ .filme-cabecalho{display:block}.filme-cabecalho .texto{margin-top:18px}
+ .filme-frame{min-height:460px}
+ .filme-frame video{object-position:54% center}
+ .filme-frame::before{background:linear-gradient(0deg,rgba(0,0,0,.86),rgba(0,0,0,.18) 75%),linear-gradient(90deg,rgba(0,0,0,.18),transparent)}
+ .filme-copy{right:28px;bottom:38px}
+ .filme-selo{right:28px;top:28px}
+}
+@media(prefers-reduced-motion:reduce){
+ .filme-frame video{transform:none;transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -518,6 +594,31 @@ footer{background:var(--preto);border-top:var(--borda);padding:34px 0;font-size:
     <li><span class="n">1&nbsp;para&nbsp;1</span><span class="r">aula presencial individual, com correção de execução em tempo real</span></li>
     <li><span class="n">CREF</span><span class="r">registro profissional ativo — 193897-G/SP</span></li>
   </ul>
+</section>
+
+
+<!-- ====================== FILME / EXPERIÊNCIA ====================== -->
+<section class="filme" id="experiencia">
+  <div class="wrap">
+    <div class="filme-cabecalho rev">
+      <div>
+        <span class="filme-kicker">Movimento com propósito</span>
+        <h2 class="display titulo" style="margin-top:16px">Treino é ação.<br>Resultado é constância.</h2>
+      </div>
+      <p class="texto">Uma experiência visual que traduz energia, foco e evolução — com cenas de treino e a identidade visual da Raissa.</p>
+    </div>
+    <div class="filme-frame rev">
+      <video autoplay muted loop playsinline preload="metadata" aria-label="Cena de treino indoor em bicicleta ergométrica">
+        <source src="https://videos.pexels.com/video-files/4861137/4861137-uhd_2560_1440_25fps.mp4" type="video/mp4">
+      </video>
+      <span class="filme-selo">Treino • Foco • Evolução</span>
+      <div class="filme-copy">
+        <span class="filme-kicker">Sua próxima fase começa aqui</span>
+        <h3 class="display">Construa sua melhor versão.</h3>
+        <p>Treinamento individualizado, orientação de verdade e evolução no seu ritmo.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ====================== SOBRE ====================== -->
@@ -985,6 +1086,39 @@ const CFG = {
       }, {threshold:0}).observe(hero);
     }
   }
+
+  /* ---------- 14. microinterações de profundidade (sem dependências) ---------- */
+  const fotoHero = d.querySelector(".hero-foto");
+  if (fotoHero && temMouse && !semMovimento){
+    let px=0, py=0, rafFoto=0;
+    fotoHero.addEventListener("pointermove", e=>{
+      const r=fotoHero.getBoundingClientRect();
+      const nx=((e.clientX-r.left)/r.width-.5);
+      const ny=((e.clientY-r.top)/r.height-.5);
+      if(rafFoto) cancelAnimationFrame(rafFoto);
+      rafFoto=requestAnimationFrame(()=>{
+        fotoHero.style.setProperty("--photo-x",(nx*9).toFixed(2)+"px");
+        fotoHero.style.setProperty("--photo-y",(ny*7).toFixed(2)+"px");
+      });
+    },{passive:true});
+    fotoHero.addEventListener("pointerleave",()=>{
+      fotoHero.style.setProperty("--photo-x","0px");
+      fotoHero.style.setProperty("--photo-y","0px");
+    });
+  }
+  const cardDestaque=d.getElementById("plano-destaque");
+  if(cardDestaque && temMouse && !semMovimento){
+    cardDestaque.addEventListener("pointermove",e=>{
+      const r=cardDestaque.getBoundingClientRect();
+      cardDestaque.style.setProperty("--card-x",((e.clientX-r.left)/r.width*100).toFixed(1)+"%");
+      cardDestaque.style.setProperty("--card-y",((e.clientY-r.top)/r.height*100).toFixed(1)+"%");
+    },{passive:true});
+    cardDestaque.addEventListener("pointerleave",()=>{
+      cardDestaque.style.setProperty("--card-x","50%");
+      cardDestaque.style.setProperty("--card-y","0%");
+    });
+  }
+
 })();
 </script>
 </body>
